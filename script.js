@@ -22,6 +22,7 @@ if (loader) {
 const cursor = document.getElementById('cursor');
 
 if (cursor && window.matchMedia('(pointer: fine)').matches) {
+  document.documentElement.classList.add('has-cursor');
   document.addEventListener('mousemove', e => {
     cursor.style.left = e.clientX + 'px';
     cursor.style.top  = e.clientY + 'px';

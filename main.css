@@ -62,14 +62,12 @@ body {
   background: var(--c-bg);
   color: var(--c-white);
   overflow-x: hidden;
-  cursor: none;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  cursor: none;
 }
 
 img, video {
@@ -110,6 +108,14 @@ img, video {
 
 #cursor.hidden {
   opacity: 0;
+}
+
+/* Le curseur natif n'est masqué que si script.js a activé le curseur perso
+   (souris détectée). Sans JS ou sur écran tactile, le curseur normal reste. */
+html:not(.has-cursor) #cursor { display: none; }
+@media (min-width: 769px) {
+  html.has-cursor,
+  html.has-cursor * { cursor: none !important; }
 }
 
 
@@ -429,7 +435,7 @@ img, video {
   background: var(--c-surface);
   border: 1px solid var(--c-subtle);
   padding: 13px 18px;
-  cursor: none;
+  cursor: pointer;
   transition: color var(--t-fast), border-color var(--t-fast);
 }
 
@@ -483,7 +489,7 @@ img, video {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--c-dim);
-  cursor: none;
+  cursor: pointer;
   transition: color var(--t-fast), background var(--t-fast);
 }
 
@@ -511,7 +517,7 @@ img, video {
   z-index: 1;
   border: 0;
   background: none;
-  cursor: none;
+  cursor: pointer;
   font-family: var(--font);
   font-size: 11px;
   font-weight: 800;

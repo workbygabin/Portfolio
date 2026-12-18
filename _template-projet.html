@@ -21,13 +21,16 @@
   ║                                                              ║
   ║  CHECKLIST AVANT MISE EN LIGNE                               ║
   ║  [ ] <title> et meta description remplis                     ║
+  ║  [ ] canonical, Open Graph, Twitter et JSON-LD remplis       ║
+  ║      (remplacer partout "mon-projet" par le vrai slug)       ║
   ║  [ ] .p-meta : année, contexte, domaine                      ║
   ║  [ ] Hero : vidéo ou image choisie                           ║
   ║  [ ] Toutes les sections remplies ou supprimées              ║
   ║  [ ] Lien YouTube ajouté (ou bloc résultat supprimé)         ║
   ║  [ ] Navigation prev/next remplie (chaîne de sa catégorie)    ║
   ║  [ ] Pages voisines mises à jour (← plus récent / → ancien)   ║
-  ║  [ ] Tuile ajoutée dans index.html                           ║
+  ║  [ ] Tuile ajoutée dans index.html (data-category/year)      ║
+  ║  [ ] URL ajoutée dans sitemap.xml                            ║
   ╚══════════════════════════════════════════════════════════════╝
 -->
 
@@ -44,6 +47,9 @@
   DESCRIPTION META : Courte description pour le SEO (150 car. max)
   HERO TYPE        : "video" ou "image"
   HERO SOURCE      : videos/mon-projet-01.mp4  OU  images/mon-projet-banner.webp
+  POSTER VIDÉO     : images/posters/mon-projet-01.jpg (1re image de la vidéo)
+  IMAGE PARTAGE    : image utilisée pour Open Graph / Twitter / JSON-LD
+                     (un poster .jpg ou une image .webp du projet)
   YOUTUBE ID       : Identifiant YouTube (ex: dQw4w9WgXcQ) — laisser vide si aucun
 -->
 
@@ -52,14 +58,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ↓ MODIFIER : description du projet -->
+  <!-- ↓ MODIFIER : titre de l'onglet + description (150 car. max) -->
+  <title>[Nom du Projet] — [Type de projet] · Gabin</title>
   <meta name="description" content="[Description du projet — 150 caractères max]">
-
   <link rel="icon" type="image/svg+xml" href="images/logo-gabin.svg">
+  <!-- ↓ MODIFIER : slug -->
+  <link rel="canonical" href="https://workbygabin.com/mon-projet.html">
+  <meta name="author" content="Gabin Stiff Tartereau">
+
+  <!-- Geo -->
+  <meta name="geo.region" content="FR-83">
+  <meta name="geo.placename" content="Toulon">
+
+  <!-- Open Graph — ↓ MODIFIER : titre, description, slug, image de partage -->
+  <meta property="og:title" content="[Nom du Projet] — [Type de projet]">
+  <meta property="og:description" content="[Description courte pour le partage]">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://workbygabin.com/mon-projet.html">
+  <meta property="og:image" content="https://workbygabin.com/images/posters/mon-projet-01.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Work by Gabin">
+
+  <!-- Twitter — ↓ MODIFIER : mêmes valeurs que Open Graph -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="[Nom du Projet] — [Type de projet]">
+  <meta name="twitter:description" content="[Description courte pour le partage]">
+  <meta name="twitter:image" content="https://workbygabin.com/images/posters/mon-projet-01.jpg">
+
+  <link rel="preload" href="fonts/cabinet/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="main.css">
 
-  <!-- ↓ MODIFIER : titre de l'onglet -->
-  <title>[Nom du Projet] — Gabin</title>
+  <!-- Données structurées — ↓ MODIFIER : name, url, description, genre, dateCreated, image.
+       Bloc "video" : à garder seulement s'il y a une vidéo YouTube finale, sinon le supprimer
+       (sans oublier la virgule après "image"). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "[Nom du Projet]",
+    "url": "https://workbygabin.com/mon-projet.html",
+    "creator": {
+      "@type": "Person",
+      "name": "Gabin Stiff Tartereau",
+      "url": "https://workbygabin.com/",
+      "@id": "https://workbygabin.com/#gabin"
+    },
+    "description": "[Description détaillée : contexte, rôle, outils]",
+    "inLanguage": "fr",
+    "genre": ["[Catégorie 1]", "[Catégorie 2]"],
+    "dateCreated": "2025",
+    "image": "https://workbygabin.com/images/posters/mon-projet-01.jpg",
+    "video": {
+      "@type": "VideoObject",
+      "name": "[Titre de la vidéo]",
+      "description": "[Description de la vidéo]",
+      "thumbnailUrl": "https://workbygabin.com/images/posters/mon-projet-01.jpg",
+      "uploadDate": "2025",
+      "embedUrl": "https://www.youtube.com/embed/YOUTUBE_VIDEO_ID",
+      "contentUrl": "https://www.youtube.com/watch?v=YOUTUBE_VIDEO_ID"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -82,7 +141,7 @@
   <!-- ── Option A : Hero VIDÉO (supprimer si image) ── -->
   <header class="p-hero">
     <!-- ↓ MODIFIER : chemin de la vidéo -->
-    <video autoplay loop muted playsinline>
+    <video autoplay loop muted playsinline poster="images/posters/mon-projet-01.jpg">
       <source src="videos/mon-projet-01.mp4" type="video/mp4">
     </video>
     <div class="p-hero-overlay">
@@ -235,11 +294,13 @@
   Dans index.html, à l'intérieur de <main id="gallery">,
   copier-coller ce bloc en remplaçant les valeurs :
 
-  ── Tuile VIDÉO ──
-  <a class="project [wide|tall|rien]" href="mon-projet.html">
-    <video autoplay loop muted playsinline>
-      <source src="videos/mon-projet-preview.mp4" type="video/mp4">
-    </video>
+  Placer la tuile selon l'ordre chronologique (plus récent en haut).
+  data-category : "pro" ou "academique"  ·  data-year : année du projet
+  (si l'année n'existe pas encore, l'ajouter dans la liste .gallery-filter-list)
+
+  ── Tuile VIDÉO (chargée seulement quand elle devient visible) ──
+  <a class="project [wide|tall|rien]" data-category="pro" data-year="2025" href="mon-projet.html">
+    <video loop muted playsinline preload="none" poster="images/posters/mon-projet-01.jpg" data-src="videos/mon-projet-01.mp4"></video>
     <div class="project-overlay">
       <span class="project-cat">Catégorie</span>
       <h3 class="project-name">Nom du Projet</h3>
@@ -247,7 +308,7 @@
   </a>
 
   ── Tuile IMAGE ──
-  <a class="project [wide|tall|rien]" href="mon-projet.html">
+  <a class="project [wide|tall|rien]" data-category="pro" data-year="2025" href="mon-projet.html">
     <img src="images/mon-projet-tile.webp" alt="Nom du Projet" loading="lazy">
     <div class="project-overlay">
       <span class="project-cat">Catégorie</span>
@@ -259,5 +320,8 @@
   · (aucune) → tuile carrée 1×1
   · wide     → tuile large  2×1 (2 colonnes)
   · tall     → tuile haute  1×2 (2 rangées)
+
+  ── Ligne à ajouter dans sitemap.xml ──
+  <url><loc>https://workbygabin.com/mon-projet.html</loc><priority>0.7</priority></url>
   ══════════════════════════════════════════════════════════════
 -->
