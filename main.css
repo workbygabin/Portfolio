@@ -226,25 +226,27 @@ html:not(.has-cursor) #cursor { display: none; }
 
 .nav-cta:hover {
   background: var(--c-orange) !important;
-  color: var(--c-white) !important;
-}
-
-/* Nav transparent sur pages avec photo hero */
-.page-photo #nav:not(.scrolled) .nav-links a {
-  color: var(--c-bg);
-}
-.page-photo #nav:not(.scrolled) .nav-links a:hover {
-  color: var(--c-bg);
-  opacity: 0.6;
-}
-.page-photo #nav:not(.scrolled) .nav-cta {
-  border-color: var(--c-bg) !important;
   color: var(--c-bg) !important;
 }
-.page-photo #nav:not(.scrolled) .nav-cta:hover {
-  background: var(--c-bg) !important;
-  color: var(--c-white) !important;
-  opacity: 1;
+
+/* Nav transparent sur la photo hero (masquée sur mobile : la nav y reste claire) */
+@media (min-width: 769px) {
+  .page-photo #nav:not(.scrolled) .nav-links a {
+    color: var(--c-bg);
+  }
+  .page-photo #nav:not(.scrolled) .nav-links a:hover {
+    color: var(--c-bg);
+    opacity: 0.6;
+  }
+  .page-photo #nav:not(.scrolled) .nav-cta {
+    border-color: var(--c-bg) !important;
+    color: var(--c-bg) !important;
+  }
+  .page-photo #nav:not(.scrolled) .nav-cta:hover {
+    background: var(--c-bg) !important;
+    color: var(--c-white) !important;
+    opacity: 1;
+  }
 }
 
 
@@ -262,7 +264,7 @@ html:not(.has-cursor) #cursor { display: none; }
 }
 
 .hero-eyebrow {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -317,7 +319,7 @@ html:not(.has-cursor) #cursor { display: none; }
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -340,7 +342,7 @@ html:not(.has-cursor) #cursor { display: none; }
   position: absolute;
   right: var(--pad-x);
   top: calc(var(--nav-h) + 32px);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--c-bg);
@@ -395,7 +397,7 @@ html:not(.has-cursor) #cursor { display: none; }
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--c-white);
+  color: var(--c-bg);
   padding: 0 24px;
   white-space: nowrap;
   flex-shrink: 0;
@@ -427,7 +429,7 @@ html:not(.has-cursor) #cursor { display: none; }
   align-items: center;
   gap: 16px;
   font-family: var(--font);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -479,12 +481,14 @@ html:not(.has-cursor) #cursor { display: none; }
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+  /* visible tout de suite, pour pouvoir recevoir le focus clavier */
+  transition: opacity var(--t-fast), transform var(--t-fast), visibility 0s;
 }
 
 .gallery-filter-option {
   white-space: nowrap;
   padding: 10px 16px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -493,7 +497,8 @@ html:not(.has-cursor) #cursor { display: none; }
   transition: color var(--t-fast), background var(--t-fast);
 }
 
-.gallery-filter-option:hover {
+.gallery-filter-option:hover,
+.gallery-filter-option:focus-visible {
   color: var(--c-white);
   background: var(--c-orange-glow);
 }
@@ -519,7 +524,7 @@ html:not(.has-cursor) #cursor { display: none; }
   background: none;
   cursor: pointer;
   font-family: var(--font);
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -530,7 +535,7 @@ html:not(.has-cursor) #cursor { display: none; }
   transition: color var(--t-fast);
 }
 
-.gallery-toggle-btn[aria-pressed="true"] { color: var(--c-white); }
+.gallery-toggle-btn[aria-pressed="true"] { color: var(--c-bg); }
 
 .gallery-toggle-thumb {
   position: absolute;
@@ -588,6 +593,12 @@ html:not(.has-cursor) #cursor { display: none; }
   z-index: 2;
 }
 
+/* Clavier : même rendu qu'au survol */
+.project:focus-visible {
+  filter: grayscale(0);
+  z-index: 2;
+}
+
 /* Wide : 2 cols, ratio 2:1 */
 .project.wide {
   grid-column: span 2;
@@ -640,13 +651,33 @@ html:not(.has-cursor) #cursor { display: none; }
     transform var(--t) var(--ease);
 }
 
-.project:hover .project-overlay {
+.project:hover .project-overlay,
+.project:focus-visible .project-overlay {
   opacity: 1;
   transform: translateY(0);
 }
 
+/* Écran tactile : pas de survol, donc couleur et titre toujours visibles */
+@media (hover: none) {
+  .project { filter: none; }
+
+  .project-overlay {
+    padding: 12px;
+    opacity: 1;
+    transform: none;
+    background: linear-gradient(
+      to top,
+      rgba(22, 20, 20, 0.94) 0%,
+      rgba(22, 20, 20, 0.8) 40%,
+      transparent 80%
+    );
+  }
+
+  .project-cat { letter-spacing: 0.08em; }
+}
+
 .project-cat {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -693,7 +724,7 @@ html:not(.has-cursor) #cursor { display: none; }
 }
 
 .p-hero-cat {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -719,7 +750,7 @@ html:not(.has-cursor) #cursor { display: none; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -732,11 +763,11 @@ html:not(.has-cursor) #cursor { display: none; }
 .p-back:hover { color: var(--c-orange); gap: 16px; }
 
 .p-meta {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--c-subtle);
+  color: var(--c-dim);
   margin-bottom: 48px;
 }
 
@@ -753,7 +784,7 @@ html:not(.has-cursor) #cursor { display: none; }
 .p-grid.reverse > :last-child  { order: 1; }
 
 .p-label {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -842,7 +873,7 @@ html:not(.has-cursor) #cursor { display: none; }
 
 .p-cap {
   margin-top: 14px;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -956,7 +987,7 @@ html:not(.has-cursor) #cursor { display: none; }
 .p-reel-card:hover .p-reel-account { color: var(--c-white); }
 
 .p-reel-cta {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -996,7 +1027,7 @@ html:not(.has-cursor) #cursor { display: none; }
 
 /* Bloc "Résultat" avec label */
 .p-result-label {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1051,7 +1082,7 @@ html:not(.has-cursor) #cursor { display: none; }
 }
 
 .p-nav-dir {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1095,7 +1126,7 @@ html:not(.has-cursor) #cursor { display: none; }
 }
 
 .about-hero-eyebrow {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1152,7 +1183,7 @@ html:not(.has-cursor) #cursor { display: none; }
 }
 
 .about-grid-label {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1231,7 +1262,7 @@ html:not(.has-cursor) #cursor { display: none; }
 }
 
 .skill-tag {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1252,7 +1283,7 @@ html:not(.has-cursor) #cursor { display: none; }
 .skills-group { margin-top: 36px; }
 
 .skills-group-label {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1300,7 +1331,7 @@ html:not(.has-cursor) #cursor { display: none; }
 }
 
 .tool-name {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1337,7 +1368,7 @@ html:not(.has-cursor) #cursor { display: none; }
 .nova-block-info { flex: 1; }
 
 .nova-block-label {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1396,7 +1427,7 @@ html:not(.has-cursor) #cursor { display: none; }
 .contact-item-meta { flex: 1; }
 
 .contact-item-label {
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -1449,7 +1480,7 @@ footer {
 .footer-logo:hover { opacity: 0.85; }
 
 footer p {
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 400;
   color: var(--c-dim);
   letter-spacing: 0.06em;
@@ -1534,7 +1565,9 @@ footer p {
 
   :root { --nav-h: 54px; }
 
-  .nav-cta { display: none !important; }
+  .nav-links { gap: 16px; }
+  .nav-links a { padding: 8px 0; }
+  .nav-links .nav-cta { padding: 8px 12px; }
 
   #gallery { grid-template-columns: repeat(2, 1fr); }
 

@@ -152,22 +152,49 @@ if (galleryToggle) {
 
   /* Année — dropdown custom */
   if (yearFilter) {
-    const closeYear = () => {
+    const availableOptions = () => yearOptions.filter(opt => !opt.classList.contains('is-unavailable'));
+
+    /* returnFocus : rend le focus au bouton, pour ne pas perdre sa place au clavier */
+    const closeYear = (returnFocus = false) => {
+      if (!yearFilter.classList.contains('is-open')) return;
       yearFilter.classList.remove('is-open');
       yearTrigger.setAttribute('aria-expanded', 'false');
+      if (returnFocus) yearTrigger.focus();
+    };
+
+    const openYear = () => {
+      yearFilter.classList.add('is-open');
+      yearTrigger.setAttribute('aria-expanded', 'true');
+      const opts = availableOptions();
+      (opts.find(opt => opt.dataset.value === currentYear) || opts[0]).focus();
     };
 
     yearTrigger.addEventListener('click', e => {
       e.stopPropagation();
-      const open = yearFilter.classList.toggle('is-open');
-      yearTrigger.setAttribute('aria-expanded', String(open));
+      if (yearFilter.classList.contains('is-open')) closeYear();
+      else openYear();
+    });
+
+    yearTrigger.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openYear(); }
     });
 
     yearOptions.forEach(opt => {
-      const choose = () => { setYear(opt.dataset.value); closeYear(); applyFilters(); };
+      const choose = () => { setYear(opt.dataset.value); closeYear(true); applyFilters(); };
       opt.addEventListener('click', choose);
       opt.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
+        const opts = availableOptions();
+        const i = opts.indexOf(opt);
+        const target = {
+          ArrowDown: opts[Math.min(i + 1, opts.length - 1)],
+          ArrowUp:   opts[Math.max(i - 1, 0)],
+          Home:      opts[0],
+          End:       opts[opts.length - 1]
+        }[e.key];
+
+        if (target) { e.preventDefault(); target.focus(); }
+        else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); }
+        else if (e.key === 'Tab') closeYear(true);
       });
     });
 
@@ -175,7 +202,7 @@ if (galleryToggle) {
       if (!yearFilter.contains(e.target)) closeYear();
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeYear();
+      if (e.key === 'Escape') closeYear(true);
     });
   }
 

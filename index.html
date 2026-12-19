@@ -161,15 +161,15 @@
 
   <div class="gallery-bar">
     <div class="gallery-filter">
-      <button type="button" class="gallery-filter-trigger" aria-haspopup="listbox" aria-expanded="false">
+      <button type="button" class="gallery-filter-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="gallery-years">
         <span class="gallery-filter-label">Toutes les années</span>
         <span class="gallery-filter-arrow" aria-hidden="true"></span>
       </button>
-      <ul class="gallery-filter-list" role="listbox" aria-label="Filtrer par année">
-        <li class="gallery-filter-option is-selected" role="option" tabindex="0" data-value="all" aria-selected="true">Toutes les années</li>
-        <li class="gallery-filter-option" role="option" tabindex="0" data-value="2026" aria-selected="false">2026</li>
-        <li class="gallery-filter-option" role="option" tabindex="0" data-value="2025" aria-selected="false">2025</li>
-        <li class="gallery-filter-option" role="option" tabindex="0" data-value="2024" aria-selected="false">2024</li>
+      <ul class="gallery-filter-list" id="gallery-years" role="listbox" aria-label="Filtrer par année">
+        <li class="gallery-filter-option is-selected" role="option" tabindex="-1" data-value="all" aria-selected="true">Toutes les années</li>
+        <li class="gallery-filter-option" role="option" tabindex="-1" data-value="2026" aria-selected="false">2026</li>
+        <li class="gallery-filter-option" role="option" tabindex="-1" data-value="2025" aria-selected="false">2025</li>
+        <li class="gallery-filter-option" role="option" tabindex="-1" data-value="2024" aria-selected="false">2024</li>
       </ul>
     </div>
     <div class="gallery-toggle" role="group" aria-label="Filtrer les projets">
